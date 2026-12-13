@@ -1,0 +1,6 @@
+streamlit
+pandas
+numpy
+matplotlib
+pypdf
+google-genai
