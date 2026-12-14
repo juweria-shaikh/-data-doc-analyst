@@ -136,3 +136,23 @@ def analyze_data(question, df):
             code = clean_code(ask_llm(fix_prompt))
 
     return result
+
+
+def route_question(question, has_data, has_docs):
+    """Decide whether a question is about the CSV data or the PDF."""
+    if has_data and not has_docs:
+        return "data"
+    if has_docs and not has_data:
+        return "docs"
+
+    prompt = (
+        "Classify the question as DATA or DOCUMENT.\n"
+        "DATA = needs calculation, counting, trends or charts from an "
+        "uploaded table (CSV).\n"
+        "DOCUMENT = asks for information, definitions, rules or explanations "
+        "from an uploaded text document (PDF).\n"
+        "Question: " + question + "\n"
+        "Reply with exactly one word: DATA or DOCUMENT."
+    )
+    reply = ask_llm(prompt).strip().upper()
+    return "docs" if "DOC" in reply else "data"
