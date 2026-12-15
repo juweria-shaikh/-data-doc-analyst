@@ -10,7 +10,10 @@ EMBED_MODEL = "gemini-embedding-001"
 
 @st.cache_resource
 def get_client():
-    return genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
+    return genai.Client(
+        api_key=st.secrets["GEMINI_API_KEY"],
+        http_options=types.HttpOptions(timeout=60000),
+    )
 
 def ask_llm(prompt):
     """Send a prompt to Gemini and return the answer as text."""
