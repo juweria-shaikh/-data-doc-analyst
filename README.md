@@ -4,7 +4,7 @@ Ask questions about your **CSV data** and **PDF documents** in plain English.
 The app writes and runs Python (pandas) code to answer data questions, and
 uses vector search (RAG) to answer document questions with source citations.
 
-**Live demo:** link will be added after deployment
+**Live demo:** https://data-doc-analyst.streamlit.app/
 
 ![Demo](docs/demo.gif)
 
